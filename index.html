@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Before You Knock</title>
+    <!-- Created on: 2026/04/18 -->
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PHGEHTGGH3"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-PHGEHTGGH3');
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #1a1a2e;
+            --bg-secondary: #16213e;
+            --bg-card: #0f3460;
+            --accent: #e94560;
+            --accent-soft: #ff6b6b;
+            --text-primary: #eaeaea;
+            --text-secondary: #a8a8b3;
+            --text-muted: #6c6c80;
+            --success: #3a9d6a;
+            --success-dark: #2e7d55;
+            --warning: #f39c12;
+            --shadow: rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* Subtle background texture */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(233, 69, 96, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(15, 52, 96, 0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, rgba(22, 33, 62, 0.5) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 420px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Screen management */
+        .screen {
+            display: none;
+            animation: fadeSlideIn 0.4s ease-out;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Header / Logo area */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+            display: inline-block;
+            animation: gentleBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes gentleBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .header h1 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 2.3rem;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--text-primary), var(--accent-soft));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            font-weight: 300;
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* Cards */
+        .card {
+            background: linear-gradient(145deg, var(--bg-secondary), var(--bg-card));
+            border: 1px solid rgba(233, 69, 96, 0.15);
+            border-radius: 16px;
+            padding: 28px 24px;
+            margin-bottom: 16px;
+            box-shadow: 0 8px 32px var(--shadow);
+        }
+
+        .card-question {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        /* Buttons */
+        .btn-row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            letter-spacing: 0.3px;
+        }
+
+        .btn:active {
+            transform: scale(0.96);
+        }
+
+        .btn-yes {
+            background: var(--success);
+            color: #fff;
+        }
+
+        .btn-yes:hover {
+            background: var(--success-dark);
+            box-shadow: 0 4px 15px rgba(58, 157, 106, 0.3);
+        }
+
+        .btn-no {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-secondary);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-no:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--text-primary);
+        }
+
+        .btn-start {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--accent), #c0392b);
+            color: white;
+            font-size: 1.1rem;
+            border-radius: 12px;
+            border: none;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-start:hover {
+            box-shadow: 0 6px 25px rgba(233, 69, 96, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .btn-start:active {
+            transform: scale(0.97);
+        }
+
+        /* Response screens */
+        .response-card {
+            background: linear-gradient(145deg, var(--bg-secondary), var(--bg-card));
+            border: 1px solid rgba(233, 69, 96, 0.15);
+            border-radius: 16px;
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: 0 8px 32px var(--shadow);
+        }
+
+        .response-icon {
+            font-size: 56px;
+            margin-bottom: 16px;
+            display: inline-block;
+        }
+
+        .response-message {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 500;
+            line-height: 1.6;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+        }
+
+        .response-instruction {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+            line-height: 1.6;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .response-instruction strong {
+            color: var(--accent-soft);
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        /* Package thank-you (positive response) */
+        .response-card.positive {
+            border-color: rgba(46, 204, 113, 0.25);
+        }
+
+        .response-card.positive .response-instruction strong {
+            color: var(--success);
+        }
+
+
+        /* Notification Form */
+        .notify-form {
+            margin-top: 16px;
+        }
+
+        .notify-form input,
+        .notify-form textarea {
+            width: 100%;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-primary);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1.05rem;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+
+        .notify-form input::placeholder,
+        .notify-form textarea::placeholder {
+            color: var(--text-muted);
+        }
+
+        .notify-form input:focus,
+        .notify-form textarea:focus {
+            border-color: var(--accent-soft);
+        }
+
+        .notify-form textarea {
+            resize: none;
+            height: 80px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--accent), #c0392b);
+            color: white;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-submit:hover {
+            box-shadow: 0 6px 25px rgba(233, 69, 96, 0.4);
+        }
+
+        .btn-submit:active {
+            transform: scale(0.97);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-package {
+            font-size: 1.25rem;
+            padding: 16px 20px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- WELCOME SCREEN -->
+        <div class="screen active" id="screen-welcome">
+            <div class="header">
+                <div class="header-icon">🏠</div>
+                <h1>Before You Knock</h1>
+                <p>Stop. Scan. Save us both the time.<br>A few quick questions before you knock.</p>
+            </div>
+            <div class="card">
+                <p class="card-question">This only takes a few seconds — we promise.</p>
+                <button class="btn-start" onclick="showScreen('screen-q1')">Let's Get Started</button>
+            </div>
+            <div class="footer">Powered by a homeowner who values peace &amp; quiet.</div>
+        </div>
+
+        <!-- QUESTION 1: Package Drop-off -->
+        <div class="screen" id="screen-q1">
+            <div class="card">
+                <div class="card-question">
+                    Are you dropping off a package? 📦
+                </div>
+                <div class="btn-row">
+                    <button class="btn btn-yes" onclick="showScreen('screen-q1-sub')">Yes</button>
+                    <button class="btn btn-no" onclick="showScreen('screen-q2')">No</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUESTION 1-SUB: Package Sub-options -->
+        <div class="screen" id="screen-q1-sub">
+            <div class="card">
+                <div class="card-question">
+                    Great — what kind of delivery? 📦
+                </div>
+                <div class="btn-row">
+                    <button class="btn btn-yes btn-package" onclick="showScreen('screen-r1')">Just dropping it off</button>
+                    <button class="btn btn-no btn-package" onclick="showScreen('screen-r1-notify')">Need a signature or someone at the door</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESPONSE 1: Package — Just Drop Off -->
+        <div class="screen" id="screen-r1">
+            <div class="response-card positive">
+                <div class="response-icon">📦</div>
+                <div class="response-message">Thank you so much for the service you provide — we truly appreciate it!</div>
+                <div class="response-instruction">
+                    We just have one small request: <strong>please drop it off as quietly as possible.</strong><br>Thank you and have a wonderful day!
+                </div>
+            </div>
+        </div>
+
+        <!-- RESPONSE 1-NOTIFY: Package — Need Signature -->
+        <div class="screen" id="screen-r1-notify">
+            <div class="response-card positive">
+                <div class="response-icon">✍️</div>
+                <div class="response-message">No problem — let us know you're here and we'll be right out.</div>
+                <div class="notify-form">
+                    <input type="text" id="pkg-name" placeholder="Your name" required>
+                    <textarea id="pkg-reason" placeholder="Brief reason (e.g., signature needed, oversized item)"></textarea>
+                    <button class="btn-submit" onclick="submitForm('package', this)">Notify Homeowner</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUESTION 2: Solicitor / Sales -->
+        <div class="screen" id="screen-q2">
+            <div class="card">
+                <div class="card-question">
+                    Are you trying to sell us something? 🛒
+                </div>
+                <div class="btn-row">
+                    <button class="btn btn-yes" onclick="showResponse('sales')">Yes</button>
+                    <button class="btn btn-no" onclick="showScreen('screen-q3')">No</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUESTION 3: Religious -->
+        <div class="screen" id="screen-q3">
+            <div class="card">
+                <div class="card-question">
+                    Are you here on behalf of a religious organization? ⛪
+                </div>
+                <div class="btn-row">
+                    <button class="btn btn-yes" onclick="showResponse('religious')">Yes</button>
+                    <button class="btn btn-no" onclick="showScreen('screen-q4')">No</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUESTION 4: Catch-all -->
+        <div class="screen" id="screen-q4">
+            <div class="card">
+                <div class="card-question">
+                    Are you someone who doesn't fit into any of those categories? 🤷
+                </div>
+                <div class="btn-row">
+                    <button class="btn btn-yes" onclick="showResponse('other')">Yes</button>
+                    <button class="btn btn-no" onclick="showScreen('screen-q5')">No</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUESTION 5: Expected Visitor -->
+        <div class="screen" id="screen-q5">
+            <div class="card">
+                <div class="card-question">
+                    Are you someone we're actually expecting? 👋
+                </div>
+                <div class="btn-row">
+                    <button class="btn btn-yes" onclick="showScreen('screen-r5')">Yes</button>
+                    <button class="btn btn-no" onclick="showScreen('screen-lost')">No</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESPONSE 5: Expected Visitor — Form -->
+        <div class="screen" id="screen-r5">
+            <div class="response-card positive">
+                <div class="response-icon">👋</div>
+                <div class="response-message">Welcome! Let us know you're here.</div>
+                <div class="notify-form">
+                    <input type="text" id="visitor-name" placeholder="Your name" required>
+                    <textarea id="visitor-reason" placeholder="Brief purpose of your visit"></textarea>
+                    <button class="btn-submit" onclick="submitForm('visitor', this)">Notify Homeowner</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESPONSE: Lost soul (said No to everything) -->
+        <div class="screen" id="screen-lost">
+            <div class="response-card">
+                <div class="response-icon">🧭</div>
+                <div class="response-message">You've said no to every option including being expected. We're genuinely confused — but still not opening the door.</div>
+                <div class="response-instruction">
+                    If you're truly lost, <strong>Google Maps</strong> is free. Have a great day!
+                </div>
+            </div>
+        </div>
+
+        <!-- FORM SUBMISSION SUCCESS -->
+        <div class="screen" id="screen-success">
+            <div class="response-card positive">
+                <div class="response-icon">✅</div>
+                <div class="response-message">Got it — we've been notified. Hang tight!</div>
+                <div class="response-instruction">
+                    Someone will be with you shortly. <strong>Thank you for your patience.</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- DYNAMIC RESPONSE SCREEN (for options 2, 3, 4) -->
+        <div class="screen" id="screen-rejection">
+            <div class="response-card">
+                <div class="response-icon" id="rejection-icon">🚫</div>
+                <div class="response-message" id="rejection-message"></div>
+                <div class="response-instruction">
+                    <strong>Please do NOT ring the doorbell or knock on the door.</strong><br>
+                    Thank you for understanding. Have a great day!
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Created on: 2026/04/18
+
+        // =============================================
+        // RANDOMIZED RESPONSE POOLS
+        // =============================================
+
+        const sharedUniversal = {
+            message: "Really… at this time of day? I'm currently in the middle of:\n\n1. A very delicate project that involves glue or power tools.\n2. A sleeping toddler — FINALLY!\n3. My own naptime (see #2).\n4. Watching the game.\n\nSo... if I open this door, everything falls apart. Please save us both the trouble!",
+            icon: "⏰"
+        };
+
+        const responses = {
+            sales: [
+                { message: "Our wallet saw you coming and filed a restraining order.", icon: "👛" },
+                { message: "We already have more subscriptions than streaming services. That's saying something.", icon: "📺" },
+                { message: "Fun fact: this doorbell is connected to absolutely nothing when solicitors are detected.", icon: "🔔" },
+                { message: "We appreciate the hustle, but our 'impulse buy' budget is currently $0.00.", icon: "💸" },
+                { message: "We'd rather sign up for jury duty. Voluntarily. Twice.", icon: "⚖️" },
+                { message: "If we needed it, we would have Googled it at 2am like normal people.", icon: "🌙" },
+                { message: "Our last solicitor is still waiting for a callback. It's been 4 years.", icon: "☎️" },
+                { message: "Error 403: Purchase Forbidden.", icon: "🖥️" },
+                { message: "I build AI workflows for a living. If I didn't automate my 'No Solicitation' I'd be bad at my job. Please move to the next house!", icon: "🤖" },
+                sharedUniversal
+            ],
+            religious: [
+                { message: "Our souls are already spoken for. By our couch. On Sundays.", icon: "🛋️" },
+                { message: "We've already found inner peace. It's called Wi-Fi and snacks.", icon: "📶" },
+                { message: "We respect your faith. We faithfully request you skip this house.", icon: "🙏" },
+                { message: "Our spiritual journey is currently a solo road trip, but thanks for the map.", icon: "🗺️" },
+                { message: "The last group that knocked said we were beyond saving. We took it as a compliment.", icon: "😇" },
+                { message: "We're on the 'Do Not Convert' list.", icon: "📋" },
+                { message: "We believe in one thing right now: not answering this door.", icon: "🚪" },
+                { message: "404: Faith Not Found.", icon: "🖥️" },
+                sharedUniversal
+            ],
+            other: [
+                { message: "Whatever it is, we probably don't need it, want it, or have time for it.", icon: "🙅" },
+                { message: "You've made it past three categories and still aren't welcome. That's impressive, honestly.", icon: "🏆" },
+                { message: "If you're conducting a survey, our answer to everything is 'no.'", icon: "📊" },
+                { message: "We admire your persistence. We do not reward it.", icon: "🎖️" },
+                { message: "Congratulations — you've reached the 'miscellaneous' rejection. It's just as final as the others.", icon: "🎉" },
+                { message: "We're sure you're lovely. We're also sure we're not interested.", icon: "💐" },
+                { message: "If this were a video game, this is the level you don't pass.", icon: "🎮" },
+                { message: "Exception: UnsolicitedVisitorError — process terminated.", icon: "🖥️" },
+                sharedUniversal
+            ]
+        };
+
+        // =============================================
+        // SCREEN NAVIGATION
+        // =============================================
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            const target = document.getElementById(screenId);
+            if (target) {
+                target.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Track key screens in GA4
+            const trackedScreens = {
+                'screen-q1': 'flow_started',
+                'screen-r1': 'package_dropoff',
+                'screen-r1-notify': 'package_signature',
+                'screen-r5': 'expected_visitor',
+                'screen-lost': 'lost_soul'
+            };
+            if (trackedScreens[screenId]) {
+                gtag('event', trackedScreens[screenId]);
+            }
+        }
+
+        function showResponse(category) {
+            const pool = responses[category];
+            const pick = pool[Math.floor(Math.random() * pool.length)];
+
+            document.getElementById('rejection-icon').textContent = pick.icon;
+
+            // Handle the shared universal response (has newlines for the list)
+            const messageEl = document.getElementById('rejection-message');
+            if (pick.message.includes('\n')) {
+                messageEl.innerHTML = pick.message.replace(/\n/g, '<br>');
+            } else {
+                messageEl.textContent = pick.message;
+            }
+
+            showScreen('screen-rejection');
+
+            // Track rejection category in GA4
+            gtag('event', 'visitor_rejected', { category: category });
+        }
+
+        // =============================================
+        // FORM SUBMISSION (Web3Forms)
+        // =============================================
+
+        async function submitForm(type, btn) {
+            let name, reason, sourceLabel;
+
+            if (type === 'package') {
+                name = document.getElementById('pkg-name').value.trim();
+                reason = document.getElementById('pkg-reason').value.trim();
+                sourceLabel = '📦 Package Delivery — Signature/Attention Needed';
+            } else {
+                name = document.getElementById('visitor-name').value.trim();
+                reason = document.getElementById('visitor-reason').value.trim();
+                sourceLabel = '👋 Expected Visitor at the Door';
+            }
+
+            if (!name) {
+                alert('Please enter your name so we know who to expect.');
+                return;
+            }
+
+            // Disable the button while submitting
+            const originalText = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = 'Sending...';
+
+            try {
+                const response = await fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        access_key: 'a606af8e-b925-4e34-b40a-23116c71273b',
+                        subject: sourceLabel,
+                        from_name: 'Before You Knock',
+                        name: name,
+                        message: reason || '(No additional details provided)',
+                        source: sourceLabel
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    gtag('event', 'form_submitted', { form_type: type });
+                    showScreen('screen-success');
+                } else {
+                    btn.disabled = false;
+                    btn.textContent = originalText;
+                    alert('Something went wrong. Please try again or just knock gently.');
+                }
+            } catch (error) {
+                btn.disabled = false;
+                btn.textContent = originalText;
+                alert('Something went wrong. Please try again or just knock gently.');
+            }
+        }
+    </script>
+</body>
+</html>
